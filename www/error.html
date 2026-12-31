@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ViewIT sin conexión</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             gap: 16px; padding: 24px; text-align: center; background: #14213d; color: #fff; font-family: system-ui, sans-serif; }
+      h1 { color: #f4a300; font-size: 1.6rem; margin: 0; }
+      p { color: #c9d3e4; max-width: 22rem; margin: 0; line-height: 1.45; }
+      button { border: 0; border-radius: 10px; background: #f4a300; color: #3a2600; font-weight: 700; font-size: 1.05rem; padding: 14px 28px; }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 512 512" width="72" height="72" aria-hidden="true">
+      <circle cx="256" cy="256" r="150" fill="none" stroke="#F4A300" stroke-width="40" />
+      <circle cx="256" cy="256" r="70" fill="#F4A300" />
+    </svg>
+    <h1>No hay conexión con ViewIT</h1>
+    <p>Revisa tus datos o el wifi. Cuando vuelva la señal, toca el botón.</p>
+    <button onclick="location.href='https://viewit.ic-vf.org'">Volver a intentar</button>
+  </body>
+</html>

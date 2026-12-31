@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ViewIT</string>
+    <string name="title_activity_main">ViewIT</string>
+    <string name="package_name">org.icvf.viewit</string>
+    <string name="custom_url_scheme">org.icvf.viewit</string>
+    <!-- Notificación fija mientras se está EN SERVICIO -->
+    <string name="capacitor_background_geolocation_notification_channel_name">ViewIT en servicio</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_stat_viewit</string>
+    <string name="capacitor_background_geolocation_notification_color">#F4A300</string>
+</resources>

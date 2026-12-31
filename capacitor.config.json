@@ -1,0 +1,18 @@
+{
+  "appId": "org.icvf.viewit",
+  "appName": "ViewIT",
+  "webDir": "www",
+  "server": {
+    "url": "https://viewit.ic-vf.org",
+    "androidScheme": "https",
+    "errorPath": "error.html"
+  },
+  "android": {
+    "useLegacyBridge": true,
+    "backgroundColor": "#14213D"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "LocalNotifications": { "smallIcon": "ic_stat_viewit", "iconColor": "#F4A300" }
+  }
+}

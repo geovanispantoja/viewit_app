@@ -1,0 +1,32 @@
+{
+  "name": "viewit-app",
+  "version": "1.0.0",
+  "description": "App Android de ViewIT (Capacitor): abre viewit.ic-vf.org con GPS en segundo plano y notificaciones",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "apk": "cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geovanispantoja/viewit_app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/geovanispantoja/viewit_app/issues"
+  },
+  "homepage": "https://github.com/geovanispantoja/viewit_app#readme",
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^2.0.1",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/local-notifications": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

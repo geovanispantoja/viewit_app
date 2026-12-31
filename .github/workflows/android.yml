@@ -1,0 +1,74 @@
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Copiar configuración y plugins al proyecto Android
+        run: npx cap sync android
+
+      - name: Llave de firma (desde los Secrets)
+        env:
+          KEYSTORE_B64: ${{ secrets.VIEWIT_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/viewit.keystore"
+            echo "VIEWIT_KEYSTORE_FILE=$RUNNER_TEMP/viewit.keystore" >> "$GITHUB_ENV"
+            echo "Firmando con la llave de ViewIT"
+          else
+            echo "::warning::Sin llave VIEWIT_KEYSTORE_B64: el APK se firma con la llave de depuración"
+          fi
+
+      - name: Compilar APK
+        working-directory: android
+        env:
+          VIEWIT_KEYSTORE_PASSWORD: ${{ secrets.VIEWIT_KEYSTORE_PASSWORD }}
+          VIEWIT_KEY_ALIAS: ${{ secrets.VIEWIT_KEY_ALIAS }}
+          VIEWIT_KEY_PASSWORD: ${{ secrets.VIEWIT_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ViewIT.apk"
+          ls -la "$RUNNER_TEMP/ViewIT.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ViewIT-${{ github.run_number }}
+          path: ${{ runner.temp }}/ViewIT.apk
+
+      # Enlace fijo para descargar la última versión desde el teléfono:
+      # https://github.com/<dueño>/<repo>/releases/latest/download/ViewIT.apk
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" "$RUNNER_TEMP/ViewIT.apk" \
+            --title "ViewIT $TAG" \
+            --notes "APK de prueba compilado desde ${{ github.sha }}. Instálalo encima de la versión anterior." \
+            --latest

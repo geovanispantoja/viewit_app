@@ -14,7 +14,7 @@ android {
         applicationId "org.icvf.viewit"
         minSdkVersion rootProject.ext.minSdkVersion
         // En GitHub Actions cada compilación sube el número, así el APK nuevo se instala encima del anterior
-        versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
         versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

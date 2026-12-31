@@ -26,8 +26,9 @@ android {
     // Firma: la llave viene de los "Secrets" de GitHub (nunca se sube al repo).
     // Sin llave, el APK de "release" se firma con la llave de depuración, para pruebas.
     def ksFile = System.getenv("VIEWIT_KEYSTORE_FILE")
+    def hasKey = ksFile != null && file(ksFile).exists()
     signingConfigs {
-        if (ksFile && file(ksFile).exists()) {
+        if (hasKey) {
             viewit {
                 storeFile file(ksFile)
                 storePassword System.getenv("VIEWIT_KEYSTORE_PASSWORD")
@@ -41,7 +42,7 @@ android {
             // La app es una capa fina sobre la web: no hace falta reducir código (evita romper plugins)
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig (ksFile && file(ksFile).exists()) ? signingConfigs.viewit : signingConfigs.debug
+            signingConfig = hasKey ? signingConfigs.viewit : signingConfigs.debug
         }
     }
 }

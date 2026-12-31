@@ -24,7 +24,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # El SDK ya viene en la máquina de GitHub; esto acepta las licencias.
+      # La plataforma de Android que falte la baja Gradle sola.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Dependencias
         run: npm ci
